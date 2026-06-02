@@ -1,0 +1,127 @@
+@model IEnumerable<_1782_huynhngocphuong.Models.User>
+@{
+    ViewData["Title"] = "Quản lý User";
+    Layout = "_Layout";
+    bool isAdmin = Context.Session.GetString("UserRole") == "Admin";
+}
+
+<section class="menu-section section-padding">
+    <div class="container">
+
+        <div class="row mb-4 align-items-center">
+            <div class="col-12 text-center mb-2">
+                <em class="text-white">Barista Cafe</em>
+                <h2 class="text-white">Quản lý User</h2>
+            </div>
+            @if (isAdmin)
+            {
+                <div class="col-12 text-end">
+                    <a asp-action="Create" class="btn custom-btn">
+                        <i class="bi-person-plus me-1"></i>Thêm người dùng
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="menu-block-wrap">
+            <div class="table-responsive">
+                <table class="table dark-table align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Avatar</th>
+                            <th>Họ tên</th>
+                            <th>Email</th>
+                            <th>Vai trò</th>
+                            <th>Trạng thái</th>
+                            <th>Ngày sinh</th>
+                            @if (isAdmin) { <th>Thao tác</th> }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var u in Model)
+                        {
+                            <tr>
+                                <td class="text-white-50">@u.Id</td>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(u.AvatarUrl))
+                                    {
+                                        <img src="@u.AvatarUrl" style="width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid rgba(255,255,255,.2);" alt="">
+                                    }
+                                    else
+                                    {
+                                        <span class="d-inline-flex align-items-center justify-content-center bg-secondary rounded-circle" style="width:38px;height:38px;">
+                                            <i class="bi-person text-white"></i>
+                                        </span>
+                                    }
+                                </td>
+                                <td><strong>@u.Name</strong></td>
+                                <td class="text-white-50">@u.Email</td>
+                                <td>
+                                    <span class="badge" style="background:@(u.Role=="Admin"?"#e74c3c":"#3498db")">
+                                        @u.Role
+                                    </span>
+                                </td>
+                                <td>
+                                    @if (u.IsLocked && u.LockoutEnd == null)
+                                    {
+                                        <span class="badge bg-danger"><i class="bi-lock me-1"></i>Bị khóa</span>
+                                    }
+                                    else if (u.LockoutEnd.HasValue && u.LockoutEnd.Value > DateTime.UtcNow)
+                                    {
+                                        <span class="badge bg-warning text-dark"><i class="bi-clock me-1"></i>Tạm khóa</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-success"><i class="bi-check-circle me-1"></i>Hoạt động</span>
+                                    }
+                                </td>
+                                <td class="text-white-50">@u.DateOfBirth.ToString("dd/MM/yyyy")</td>
+                                @if (isAdmin)
+                                {
+                                    <td>
+                                        <div class="d-flex gap-1 flex-wrap">
+                                            <a asp-action="Edit" asp-route-id="@u.Id" class="btn btn-sm btn-outline-light" title="Sửa">
+                                                <i class="bi-pencil"></i>
+                                            </a>
+                                            <a asp-action="Avatars" asp-route-id="@u.Id" class="btn btn-sm btn-outline-info" title="Avatars">
+                                                <i class="bi-images"></i>
+                                            </a>
+                                            <form asp-action="ToggleLock" asp-route-id="@u.Id" method="post" class="d-inline">
+                                                @Html.AntiForgeryToken()
+                                                @if (u.IsLocked && u.LockoutEnd == null)
+                                                {
+                                                    <button type="submit" class="btn btn-sm btn-outline-success" title="Mở khóa">
+                                                        <i class="bi-unlock"></i>
+                                                    </button>
+                                                }
+                                                else
+                                                {
+                                                    <button type="submit" class="btn btn-sm btn-outline-warning" title="Khóa">
+                                                        <i class="bi-lock"></i>
+                                                    </button>
+                                                }
+                                            </form>
+                                            <a asp-action="Delete" asp-route-id="@u.Id" class="btn btn-sm btn-outline-danger" title="Xóa">
+                                                <i class="bi-trash"></i>
+                                            </a>
+                                        </div>
+                                    </td>
+                                }
+                            </tr>
+                        }
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="@(isAdmin ? 8 : 7)" class="text-center text-white-50 py-4">
+                                    Chưa có người dùng nào.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</section>

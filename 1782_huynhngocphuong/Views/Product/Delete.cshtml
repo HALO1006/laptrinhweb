@@ -1,0 +1,49 @@
+@model _1782_huynhngocphuong.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+    Layout = "_Layout";
+}
+
+<section class="reviews-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8 col-12">
+
+                <div class="reviews-block">
+                    <div class="reviews-block-image-wrap d-flex align-items-center gap-3">
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <img src="@Model.ImageUrl" class="reviews-block-image" style="border-radius:8px;object-fit:cover;" alt="">
+                        }
+                        <div>
+                            <h5 class="text-white mb-1">@Model.Name</h5>
+                            <strong style="color:var(--secondary-color);">@Model.Price.ToString("N0")₫</strong><br>
+                            <small class="text-white-50">@Model.Category?.Name</small>
+                        </div>
+                    </div>
+
+                    <div class="reviews-block-info">
+                        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                            <i class="bi-exclamation-triangle-fill"></i>
+                            <span>Bạn có chắc muốn xóa sản phẩm này? Hành động không thể hoàn tác.</span>
+                        </div>
+
+                        <form asp-action="Delete" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="Id">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi-trash me-1"></i>Xác nhận xóa
+                                </button>
+                                <a asp-action="Index" class="btn custom-btn custom-border-btn">
+                                    <i class="bi-arrow-left me-1"></i>Hủy
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

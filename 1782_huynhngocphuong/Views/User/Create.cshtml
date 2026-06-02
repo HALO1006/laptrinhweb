@@ -1,0 +1,88 @@
+@model _1782_huynhngocphuong.Models.User
+@{
+    ViewData["Title"] = "Thêm người dùng";
+    Layout = "_Layout";
+}
+
+<section class="booking-section section-padding">
+    <div class="section-overlay"></div>
+    <div class="container" style="position:relative;z-index:2;">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-12">
+                <div class="booking-form-wrap form-wrap">
+                    <div class="booking-form dark-form">
+                        <h4 class="text-white mb-4">
+                            <i class="bi-person-plus me-2"></i>Thêm người dùng mới
+                        </h4>
+
+                        <form asp-action="Create" method="post" enctype="multipart/form-data">
+                            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Name" class="form-label">Họ tên</label>
+                                    <input asp-for="Name" class="form-control" placeholder="Nguyễn Văn A">
+                                    <span asp-validation-for="Name" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="DateOfBirth" class="form-label">Ngày sinh</label>
+                                    <input asp-for="DateOfBirth" type="date" class="form-control">
+                                    <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label">Email</label>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="email@example.com">
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label">Mật khẩu</label>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="••••••••">
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label asp-for="Role" class="form-label">Vai trò</label>
+                                    <select asp-for="Role" class="form-select">
+                                        <option value="User">User</option>
+                                        <option value="Admin">Admin</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label asp-for="PhoneNumber" class="form-label">Số điện thoại <small class="text-white-50">(tuỳ chọn)</small></label>
+                                    <input asp-for="PhoneNumber" class="form-control" placeholder="0909 xxx xxx">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Address" class="form-label">Địa chỉ <small class="text-white-50">(tuỳ chọn)</small></label>
+                                <input asp-for="Address" class="form-control" placeholder="123 Đường ABC, TP. HCM">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label">Ảnh đại diện <small class="text-white-50">(tuỳ chọn)</small></label>
+                                <input type="file" name="avatarFile" class="form-control" accept="image/*">
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn custom-btn">
+                                    <i class="bi-check-lg me-1"></i>Lưu người dùng
+                                </button>
+                                <a asp-action="Index" class="btn custom-btn custom-border-btn">
+                                    <i class="bi-arrow-left me-1"></i>Quay lại
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

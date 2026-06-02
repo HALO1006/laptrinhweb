@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewData["Title"] - Barista Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200;0,400;0,600;0,700;1,200;1,700&display=swap" rel="stylesheet">
+    <link href="~/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/css/tooplate-barista.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+    <div class="admin-topbar">
+        <div>
+            <img src="~/images/coffee-beans.png" style="height:28px;margin-right:8px;" alt="">
+            <strong>Barista Admin</strong>
+        </div>
+        <div>
+            @if (User.Identity != null && User.Identity.IsAuthenticated)
+            {
+                <span class="me-3">
+                    <i class="bi-person-circle me-1"></i>
+                    @Context.Session.GetString("UserName")
+                    <span class="badge ms-1 badge-admin">Admin</span>
+                </span>
+                <a asp-controller="Account" asp-action="Logout" asp-area="">
+                    <i class="bi-box-arrow-right"></i> Đăng xuất
+                </a>
+            }
+        </div>
+    </div>
+
+    <div class="d-flex">
+        <div class="admin-sidebar" style="width:220px;min-width:220px;">
+            <a class="brand" asp-controller="Home" asp-action="Index" asp-area="">
+                <i class="bi-house me-2"></i>Trang chủ
+            </a>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString()=="Product"?"active":"")"
+                       asp-area="Admin" asp-controller="Product" asp-action="Index">
+                        <i class="bi-box-seam"></i> Sản phẩm
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString()=="Category"?"active":"")"
+                       asp-area="Admin" asp-controller="Category" asp-action="Index">
+                        <i class="bi-tags"></i> Danh mục
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString()=="User"?"active":"")"
+                       asp-area="" asp-controller="User" asp-action="Index">
+                        <i class="bi-people"></i> Quản lý User
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <div class="flex-grow-1">
+            <div class="admin-main">
+                @if (TempData["Success"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show" role="alert">
+                        <i class="bi-check-circle me-2"></i>@TempData["Success"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi-exclamation-circle me-2"></i>@TempData["Error"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+                @RenderBody()
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

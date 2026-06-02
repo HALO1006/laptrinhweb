@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+
+<section class="hero-section d-flex justify-content-center align-items-center">
+    <div class="container" style="position:relative;z-index:9;">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-11">
+                <div class="booking-form-wrap">
+                    <div class="booking-form dark-form">
+                        <div class="text-center mb-4">
+                            <img src="~/images/coffee-beans.png"
+                                 style="height:42px;filter:brightness(0) invert(1);" alt="" class="mb-3">
+                            <h4 class="text-white mb-1">Barista Cafe</h4>
+                            <p class="text-white-50 mb-0" style="font-size:0.95rem;">Đăng nhập để tiếp tục</p>
+                        </div>
+
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger d-flex align-items-center gap-2 mb-3">
+                                <i class="bi-exclamation-triangle-fill"></i>
+                                <span>@ViewBag.Error</span>
+                            </div>
+                        }
+
+                        <form method="post" asp-action="Login" asp-controller="Account">
+                            @Html.AntiForgeryToken()
+                            <div class="row">
+                                <div class="col-12 mb-3">
+                                    <label class="form-label">Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi-envelope"></i></span>
+                                        <input type="email" name="email" class="form-control"
+                                               placeholder="email@example.com" required autofocus>
+                                    </div>
+                                </div>
+
+                                <div class="col-12 mb-4">
+                                    <label class="form-label">Mật khẩu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="bi-lock"></i></span>
+                                        <input type="password" name="password" class="form-control"
+                                               placeholder="••••••••" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-lg-6 col-12 mx-auto">
+                                    <button type="submit" class="btn custom-btn w-100">
+                                        <i class="bi-box-arrow-in-right me-2"></i>Đăng nhập
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div class="text-center mt-4">
+                            <small class="text-white-50">
+                                User — chỉ xem &nbsp;|&nbsp; Admin — toàn quyền
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slides"></div>
+</section>

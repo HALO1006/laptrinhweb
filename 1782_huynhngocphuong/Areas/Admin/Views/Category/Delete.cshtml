@@ -1,0 +1,41 @@
+@model _1782_huynhngocphuong.Models.Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light me-3"><i class="bi-arrow-left"></i></a>
+    <h4 class="mb-0 text-danger"><i class="bi-trash me-2"></i>Xóa danh mục</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <div class="card bg-dark border-danger">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <i class="bi-tag-fill" style="font-size:2.5rem;color:var(--secondary-color);"></i>
+                    <div>
+                        <h5 class="text-white mb-0">@Model.Name</h5>
+                        <small class="text-white-50">@(Model.Products?.Count ?? 0) sản phẩm thuộc danh mục này</small>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                    <i class="bi-exclamation-triangle-fill"></i>
+                    <span>Bạn có chắc muốn xóa danh mục này? Hành động không thể hoàn tác.</span>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi-trash me-1"></i>Xác nhận xóa
+                        </button>
+                        <a asp-action="Index" class="btn custom-btn custom-border-btn">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,47 @@
+@model IEnumerable<_1782_huynhngocphuong.Models.Category>
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0"><i class="bi-tags me-2"></i>Quản lý danh mục</h4>
+    <a asp-action="Create" class="btn custom-btn">
+        <i class="bi-plus-lg me-1"></i>Thêm danh mục
+    </a>
+</div>
+
+<div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Tên danh mục</th>
+                <th>Số sản phẩm</th>
+                <th style="width:130px;">Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{int i = 1;}
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@i++</td>
+                    <td><strong><i class="bi-tag-fill me-2" style="color:var(--secondary-color);"></i>@c.Name</strong></td>
+                    <td><span class="badge bg-secondary">@(c.Products?.Count ?? 0) sản phẩm</span></td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-outline-light me-1">
+                            <i class="bi-pencil"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@c.Id" class="btn btn-sm btn-outline-danger">
+                            <i class="bi-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr><td colspan="4" class="text-center text-white-50">Chưa có danh mục nào.</td></tr>
+            }
+        </tbody>
+    </table>
+</div>

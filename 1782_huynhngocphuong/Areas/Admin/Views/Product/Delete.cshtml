@@ -1,0 +1,45 @@
+@model _1782_huynhngocphuong.Models.Product
+@{
+    ViewData["Title"] = "Xóa sản phẩm";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light me-3"><i class="bi-arrow-left"></i></a>
+    <h4 class="mb-0 text-danger"><i class="bi-trash me-2"></i>Xóa sản phẩm</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card bg-dark border-danger">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" style="width:72px;height:72px;object-fit:cover;border-radius:8px;" alt="">
+                    }
+                    <div>
+                        <h5 class="text-white mb-1">@Model.Name</h5>
+                        <strong style="color:var(--secondary-color);">@Model.Price.ToString("N0")₫</strong>
+                        <span class="badge bg-secondary ms-2">@(Model.Category?.Name ?? "—")</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                    <i class="bi-exclamation-triangle-fill"></i>
+                    <span>Bạn có chắc muốn xóa sản phẩm này? Hành động không thể hoàn tác.</span>
+                </div>
+
+                <form asp-action="Delete" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Id">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi-trash me-1"></i>Xác nhận xóa
+                        </button>
+                        <a asp-action="Index" class="btn custom-btn custom-border-btn">Hủy</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

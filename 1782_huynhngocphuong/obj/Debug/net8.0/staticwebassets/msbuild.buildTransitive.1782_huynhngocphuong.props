@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\buildMultiTargeting\1782_huynhngocphuong.props" />
+</Project>

@@ -1,0 +1,53 @@
+@model _1782_huynhngocphuong.Models.User
+@{
+    ViewData["Title"] = "Xóa người dùng";
+    Layout = "_Layout";
+}
+
+<section class="reviews-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-12">
+
+                <div class="reviews-block">
+                    <div class="reviews-block-image-wrap d-flex align-items-center gap-3">
+                        @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                        {
+                            <img src="@Model.AvatarUrl" class="reviews-block-image" alt="">
+                        }
+                        else
+                        {
+                            <span class="d-inline-flex align-items-center justify-content-center bg-secondary reviews-block-image">
+                                <i class="bi-person fs-3 text-white"></i>
+                            </span>
+                        }
+                        <div>
+                            <h5 class="text-white mb-0">@Model.Name</h5>
+                            <small class="text-white-50">@Model.Email</small><br>
+                            <span class="badge" style="background:@(Model.Role=="Admin"?"#e74c3c":"#3498db")">@Model.Role</span>
+                        </div>
+                    </div>
+
+                    <div class="reviews-block-info">
+                        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                            <i class="bi-exclamation-triangle-fill"></i>
+                            <span>Bạn có chắc muốn xóa người dùng này? Hành động không thể hoàn tác.</span>
+                        </div>
+                        <form asp-action="Delete" method="post">
+                            @Html.AntiForgeryToken()
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi-trash me-1"></i>Xác nhận xóa
+                                </button>
+                                <a asp-action="Index" class="btn custom-btn custom-border-btn">
+                                    <i class="bi-arrow-left me-1"></i>Hủy
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

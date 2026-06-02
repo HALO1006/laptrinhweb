@@ -1,0 +1,132 @@
+@model IEnumerable<_1782_huynhngocphuong.Models.Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    Layout = "_Layout";
+    bool isAdmin = Context.Session.GetString("UserRole") == "Admin";
+}
+
+<section class="menu-section section-padding">
+    <div class="container">
+
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <em class="text-white">Barista Cafe</em>
+                <h2 class="text-white">Product</h2>
+            </div>
+            @if (isAdmin)
+            {
+                <div class="col-12 text-end mt-2">
+                    <a asp-action="Create" class="btn custom-btn">
+                        <i class="bi-plus-lg me-1"></i>Thêm sản phẩm
+                    </a>
+                </div>
+            }
+        </div>
+
+        <div class="row">
+            @{
+                var list  = Model.ToList();
+                int half  = (int)Math.Ceiling(list.Count / 2.0);
+                var left  = list.Take(half).ToList();
+                var right = list.Skip(half).ToList();
+            }
+
+            <div class="col-lg-6 col-12 mb-4">
+                <div class="menu-block-wrap">
+                    <div class="text-center mb-4 pb-lg-2">
+                        <em class="text-white">Delicious Menu</em>
+                        <h4 class="text-white">Sản phẩm (1)</h4>
+                    </div>
+                    @foreach (var p in left)
+                    {
+                        <div class="menu-block @(left.IndexOf(p) > 0 ? "my-4" : "")">
+                            <div class="d-flex align-items-center">
+                                @if (!string.IsNullOrEmpty(p.ImageUrl))
+                                {
+                                    <img src="@p.ImageUrl" style="width:48px;height:48px;object-fit:cover;border-radius:8px;margin-right:12px;" alt="">
+                                }
+                                <div class="flex-grow-1">
+                                    <div class="d-flex">
+                                        <h6 class="mb-0">@p.Name</h6>
+                                        <span class="underline"></span>
+                                        <strong class="ms-auto">@p.Price.ToString("N0")₫</strong>
+                                    </div>
+                                    <div class="border-top mt-2 pt-1">
+                                        <small>@p.Category?.Name &nbsp;— @p.Description</small>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (isAdmin)
+                            {
+                                <div class="mt-2 d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-light">
+                                        <i class="bi-pencil"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi-trash"></i> Xóa
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi-eye"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (!left.Any())
+                    {
+                        <p class="text-white text-center">Chưa có sản phẩm.</p>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-6 col-12 mb-4">
+                <div class="menu-block-wrap">
+                    <div class="text-center mb-4 pb-lg-2">
+                        <em class="text-white">Favourite Menu</em>
+                        <h4 class="text-white">Sản phẩm (2)</h4>
+                    </div>
+                    @foreach (var p in right)
+                    {
+                        <div class="menu-block @(right.IndexOf(p) > 0 ? "my-4" : "")">
+                            <div class="d-flex align-items-center">
+                                @if (!string.IsNullOrEmpty(p.ImageUrl))
+                                {
+                                    <img src="@p.ImageUrl" style="width:48px;height:48px;object-fit:cover;border-radius:8px;margin-right:12px;" alt="">
+                                }
+                                <div class="flex-grow-1">
+                                    <div class="d-flex">
+                                        <h6 class="mb-0">@p.Name</h6>
+                                        <span class="underline"></span>
+                                        <strong class="ms-auto">@p.Price.ToString("N0")₫</strong>
+                                    </div>
+                                    <div class="border-top mt-2 pt-1">
+                                        <small>@p.Category?.Name &nbsp;— @p.Description</small>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (isAdmin)
+                            {
+                                <div class="mt-2 d-flex gap-2">
+                                    <a asp-action="Edit" asp-route-id="@p.Id" class="btn btn-sm btn-outline-light">
+                                        <i class="bi-pencil"></i> Sửa
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@p.Id" class="btn btn-sm btn-outline-danger">
+                                        <i class="bi-trash"></i> Xóa
+                                    </a>
+                                    <a asp-action="Details" asp-route-id="@p.Id" class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi-eye"></i>
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    }
+                    @if (!right.Any())
+                    {
+                        <p class="text-white text-center">Chưa có sản phẩm.</p>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

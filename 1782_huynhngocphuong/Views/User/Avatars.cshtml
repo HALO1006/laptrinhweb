@@ -1,0 +1,95 @@
+@model _1782_huynhngocphuong.Models.User
+@{
+    ViewData["Title"] = "Quản lý Avatar";
+    Layout = "_Layout";
+}
+
+<section class="menu-section section-padding">
+    <div class="container">
+
+        <div class="row mb-4 align-items-center">
+            <div class="col">
+                <em class="text-white">Admin</em>
+                <h2 class="text-white">Avatar — @Model.Name</h2>
+            </div>
+            <div class="col-auto">
+                <a asp-action="Index" class="btn custom-btn custom-border-btn">
+                    <i class="bi-arrow-left me-1"></i>Quay lại
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Upload form -->
+            <div class="col-lg-4 col-12">
+                <div class="menu-block-wrap">
+                    <div class="text-center mb-4 pb-2">
+                        <em class="text-white">Upload</em>
+                        <h4 class="text-white">Thêm Avatar</h4>
+                    </div>
+
+                    <div class="menu-block">
+                        <form asp-action="Avatars" method="post" enctype="multipart/form-data">
+                            @Html.AntiForgeryToken()
+                            <div class="mb-3">
+                                <label class="form-label text-white">Chọn nhiều ảnh</label>
+                                <input type="file" name="avatarFiles" class="form-control"
+                                       accept="image/*" multiple required
+                                       style="background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;">
+                                <small class="text-white-50">Giữ Ctrl để chọn nhiều ảnh</small>
+                            </div>
+                            <button type="submit" class="btn custom-btn w-100">
+                                <i class="bi-upload me-1"></i>Tải lên
+                            </button>
+                        </form>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.AvatarUrl))
+                    {
+                        <div class="menu-block mt-4 text-center">
+                            <div class="border-top pt-3">
+                                <small class="text-white-50 d-block mb-2">Avatar chính</small>
+                                <img src="@Model.AvatarUrl"
+                                     style="width:80px;height:80px;object-fit:cover;border-radius:50%;border:3px solid rgba(255,255,255,.3);"
+                                     alt="">
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Gallery -->
+            <div class="col-lg-8 col-12">
+                <div class="menu-block-wrap">
+                    <div class="text-center mb-4 pb-2">
+                        <em class="text-white">Thư viện</em>
+                        <h4 class="text-white">Tất cả Avatar <small class="text-white-50">(@(Model.Avatars?.Count ?? 0))</small></h4>
+                    </div>
+
+                    @if (Model.Avatars != null && Model.Avatars.Any())
+                    {
+                        <div class="row g-3">
+                            @foreach (var av in Model.Avatars)
+                            {
+                                <div class="col-4 col-sm-3">
+                                    <img src="@av.Url"
+                                         style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:2px solid rgba(255,255,255,.15);"
+                                         alt="">
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="menu-block text-center">
+                            <i class="bi-images text-white-50" style="font-size:3rem;"></i>
+                            <p class="text-white-50 mt-2 mb-0">Chưa có ảnh. Hãy tải lên ảnh mới.</p>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

@@ -1,0 +1,166 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+/* =============================================
+   FORM INPUTS TRÊN NỀN TỐI (booking-section / menu-section)
+   ============================================= */
+
+.dark-form .form-label {
+  color: rgba(255, 255, 255, .85);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.dark-form .form-control,
+.dark-form .form-select {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .25);
+  color: #fff;
+}
+
+.dark-form .form-control:focus,
+.dark-form .form-select:focus {
+  background: rgba(255, 255, 255, .15);
+  border-color: rgba(255, 255, 255, .6);
+  color: #fff;
+  box-shadow: none;
+}
+
+.dark-form .form-control::placeholder {
+  color: rgba(255, 255, 255, .4);
+}
+
+.dark-form .input-group-text {
+  background: rgba(255, 255, 255, .1);
+  border-color: rgba(255, 255, 255, .25);
+  color: rgba(255, 255, 255, .8);
+}
+
+/* Alert validation trên nền tối */
+.dark-form .text-danger {
+  color: #ff8a80 !important;
+}
+
+/* =============================================
+   TABLE TRÊN NỀN TỐI
+   ============================================= */
+
+.dark-table {
+  color: rgba(255, 255, 255, .9);
+}
+
+.dark-table thead th {
+  color: var(--secondary-color);
+  border-color: rgba(255, 255, 255, .2);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.dark-table td, .dark-table th {
+  border-color: rgba(255, 255, 255, .1);
+  vertical-align: middle;
+}
+
+.dark-table tbody tr:hover td {
+  background: rgba(255, 255, 255, .05);
+}
+
+/* =============================================
+   CONTENT SECTION — wrapper cho nội dung trang
+   ============================================= */
+
+/* Dùng trong các trang list/form thay _AdminLayout */
+.content-section {
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+/* Booking form wrap nhỏ hơn cho form Create/Edit */
+.booking-form-wrap.form-wrap {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+.booking-form-wrap.form-wrap .booking-form {
+  padding: 40px 50px;
+}
+
+@media (max-width: 575px) {
+  .booking-form-wrap.form-wrap .booking-form {
+    padding: 25px 20px;
+  }
+}
+
+/* =============================================
+   SITE FOOTER
+   ============================================= */
+
+.site-footer {
+  background: #000;
+  padding: 60px 0 40px;
+}
+
+.site-footer-link {
+  color: rgba(255, 255, 255, .6);
+  text-decoration: none;
+}
+
+.site-footer-link:hover {
+  color: var(--secondary-color);
+}
+
+.copyright-text {
+  color: rgba(255, 255, 255, .4);
+  font-size: 0.9rem;
+}
+
+.social-icon {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon-link {
+  width: 38px;
+  height: 38px;
+  background: rgba(255, 255, 255, .1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.social-icon-link:hover {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+/* =============================================
+   SECTION OVERLAY (dùng lại từ template)
+   ============================================= */
+
+.section-overlay {
+  background-color: rgba(0, 0, 0, 0.55);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}

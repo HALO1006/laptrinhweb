@@ -1,0 +1,48 @@
+@model _1782_huynhngocphuong.Models.Category
+@{
+    ViewData["Title"] = "Sửa danh mục";
+}
+
+<div class="d-flex align-items-center mb-4">
+    <a asp-action="Index" class="btn btn-sm btn-outline-light me-3"><i class="bi-arrow-left"></i></a>
+    <h4 class="mb-0"><i class="bi-pencil-square me-2"></i>Sửa danh mục</h4>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-5">
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="Id">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label">Tên danh mục</label>
+                <input asp-for="Name" class="form-control">
+                <span asp-validation-for="Name" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Ảnh hiện tại</label><br>
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" style="height:80px;border-radius:8px;" class="mb-2" alt="">
+                }
+                else
+                {
+                    <small class="text-muted">Chưa có ảnh</small>
+                }
+            </div>
+            <div class="mb-4">
+                <label class="form-label">Đổi ảnh danh mục</label>
+                <input type="file" name="imageFile" class="form-control" accept="image/*">
+            </div>
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn custom-btn">
+                    <i class="bi-check-lg me-1"></i>Cập nhật
+                </button>
+                <a asp-action="Index" class="btn custom-btn custom-border-btn">Hủy</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

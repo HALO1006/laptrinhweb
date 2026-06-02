@@ -1,0 +1,43 @@
+@model _1782_huynhngocphuong.Models.Category
+@{
+    ViewData["Title"] = "Xóa danh mục";
+    Layout = "_Layout";
+}
+
+<section class="reviews-section section-padding">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-12">
+
+                <div class="reviews-block">
+                    <div class="reviews-block-image-wrap d-flex align-items-center gap-3">
+                        <i class="bi-tag-fill" style="font-size:2.5rem;color:var(--secondary-color);"></i>
+                        <div>
+                            <h5 class="text-white mb-0">@Model.Name</h5>
+                            <small class="text-white-50">@(Model.Products?.Count ?? 0) sản phẩm thuộc danh mục này</small>
+                        </div>
+                    </div>
+                    <div class="reviews-block-info">
+                        <div class="alert alert-danger d-flex align-items-center gap-2 mb-4">
+                            <i class="bi-exclamation-triangle-fill"></i>
+                            <span>Bạn có chắc muốn xóa danh mục này? Hành động không thể hoàn tác.</span>
+                        </div>
+                        <form asp-action="Delete" method="post">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" asp-for="Id">
+                            <div class="d-flex gap-2">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi-trash me-1"></i>Xác nhận xóa
+                                </button>
+                                <a asp-action="Index" class="btn custom-btn custom-border-btn">
+                                    <i class="bi-arrow-left me-1"></i>Hủy
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>

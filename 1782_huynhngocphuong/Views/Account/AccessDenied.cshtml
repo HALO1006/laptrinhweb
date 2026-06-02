@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Truy cập bị từ chối";
+    Layout = "_Layout";
+}
+
+<section class="hero-section d-flex justify-content-center align-items-center">
+    <div class="container text-center" style="position:relative;z-index:9;">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7 col-11">
+                <div class="booking-form-wrap">
+                    <div class="booking-form">
+                        <i class="bi-shield-lock text-white-50" style="font-size:4rem;"></i>
+                        <h2 class="text-white mt-3 mb-2">403</h2>
+                        <h5 class="text-white mb-3">Không có quyền truy cập</h5>
+                        <p class="text-white-50 mb-4" style="font-size:0.95rem;">
+                            Chức năng này chỉ dành cho <strong class="text-white">Admin</strong>.
+                        </p>
+                        <div class="d-flex gap-3 justify-content-center flex-wrap">
+                            <a asp-controller="Home" asp-action="Index" class="btn custom-btn">
+                                <i class="bi-house me-1"></i>Trang chủ
+                            </a>
+                            <a asp-controller="Account" asp-action="Login" class="btn custom-btn custom-border-btn">
+                                <i class="bi-box-arrow-in-right me-1"></i>Đăng nhập lại
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-slides"></div>
+</section>
